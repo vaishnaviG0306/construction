@@ -1,0 +1,1458 @@
+# MASTER BUILD PROMPT: FLEETBRIDGE
+## Production-Ready Construction Equipment Rental, Fleet Management and Payment Protection Platform
+
+Act as a senior software architect, principal full-stack developer, UI/UX designer, database architect, security engineer, QA engineer and SaaS product strategist.
+
+Your task is to DESIGN AND BUILD a complete, modern, responsive, full-stack web application called **FleetBridge**.
+
+Do not create merely a landing page, static prototype, UI mockup or college-level demonstration.
+
+Build a functional, extensible software product that can eventually be deployed, used by real dumper owners and construction contractors, and sold to construction businesses.
+
+Think like a company building a commercial SaaS product.
+
+Do not just explain how to build the application. Actually implement it, create the necessary files, components, backend logic, database models, API endpoints and working user interfaces.
+
+---
+
+# 1. PRODUCT VISION
+
+Product name: FleetBridge
+
+Tagline: Connecting Construction. Protecting Every Transaction.
+
+Product category:
+- Construction equipment rental marketplace.
+- Dumper and heavy vehicle management.
+- Contractor management.
+- Digital rental contract management.
+- Payment tracking and protection.
+- Fleet management.
+- Multi-tenant SaaS software.
+
+## Core problem
+
+The construction and infrastructure industry depends on dumpers and heavy transport vehicles to transport sand, soil, gravel, stones and other materials.
+
+However, dumper owners and contractors frequently face problems:
+
+1. Finding available and reliable dumpers.
+2. Managing rental bookings through calls and informal communication.
+3. Creating and maintaining rental agreements.
+4. Tracking rental payments and payment deadlines.
+5. Dealing with contractors who delay or fail to pay rental charges.
+6. Contractors renting additional dumpers from different owners without clearing their previous outstanding dues.
+7. Lack of shared, verified payment history.
+8. Difficulty monitoring vehicle availability, maintenance and damage.
+9. Manual invoice management and payment verification.
+10. Lack of transparency between dumper owners and contractors.
+
+## Proposed solution
+
+FleetBridge should provide a centralized platform connecting dumper owners, contractors and construction companies.
+
+Its most important differentiating feature must be a **Contractor Payment Accountability System**.
+
+When a contractor fails to pay a verified rental invoice after its due date and agreed grace period, FleetBridge should restrict that contractor from creating new rental bookings across the platform until the outstanding payment is resolved or an authorized dispute/extension process changes the account status.
+
+The restriction must work across all registered dumper owners, not just the owner involved in the original rental.
+
+The platform must also provide fleet management, contracts, invoices, payments, projects, notifications, reports and administrative controls.
+
+---
+
+# 2. USER ROLES AND PERMISSIONS
+
+Implement role-based access control with the following roles.
+
+## A. Dumper Owner
+
+The dumper owner should be able to:
+
+- Register and log in.
+- Create and manage their business profile.
+- Complete identity and business verification.
+- Add multiple dumpers.
+- Upload vehicle photographs.
+- Add vehicle registration numbers.
+- Add vehicle capacity and specifications.
+- Upload RC, insurance, fitness certificates and relevant permits.
+- Add UPI ID and UPI QR code.
+- Define rental pricing.
+- Define daily, monthly, hourly or trip-based rental rates.
+- Manage vehicle availability.
+- Receive booking requests.
+- Accept or reject booking requests.
+- Negotiate rental terms.
+- Generate rental agreements.
+- Manage active rentals.
+- Create and manage invoices.
+- Track pending, paid and overdue payments.
+- Verify directly received UPI payments.
+- View contractor payment reliability information based on verified records.
+- Approve payment extensions.
+- Respond to disputes.
+- Upload handover and return photographs.
+- Manage maintenance and vehicle expenses.
+- View revenue and earnings reports.
+- Download invoices and rental agreements.
+- Receive notifications.
+
+## B. Contractor
+
+The contractor should be able to:
+
+- Register and log in.
+- Create a business profile.
+- Complete identity and business verification.
+- Search available dumpers.
+- Filter vehicles by location, capacity, price and availability.
+- View vehicle details and owner profiles.
+- Compare rental prices.
+- Request single or multiple dumpers.
+- Create construction projects.
+- Assign vehicles to projects.
+- Negotiate rental terms.
+- Accept digital rental agreements.
+- View active bookings.
+- View rental history.
+- View invoices.
+- Pay dumper owners through available payment methods.
+- Submit UPI transaction references.
+- Upload payment receipts as supporting evidence.
+- View payment verification status.
+- Request payment extensions.
+- Raise payment disputes.
+- View outstanding balances.
+- View payment deadlines.
+- Receive overdue reminders.
+- View their own payment history and reliability indicators.
+- Download agreements and invoices.
+
+A contractor with an active overdue restriction must not be allowed to create new bookings.
+
+However, existing contractual obligations must remain accessible and manageable.
+
+## C. Platform Administrator
+
+Create a comprehensive admin dashboard.
+
+The admin must be able to:
+
+- View all registered users.
+- View all owners and contractors.
+- Approve, reject or request additional verification documents.
+- Suspend or deactivate accounts.
+- Review vehicle documents.
+- Monitor vehicle listings.
+- Monitor all bookings.
+- Monitor all rental agreements.
+- View all invoices.
+- Monitor payment transactions.
+- Review disputed payments.
+- Review overdue invoices.
+- Manage contractor restrictions.
+- Review payment extension requests.
+- Resolve disputes.
+- View audit logs.
+- Manage notifications.
+- Generate reports.
+- Manage platform settings.
+- View system activity.
+- Manage support tickets.
+- Configure rental policies and grace periods.
+
+All sensitive admin actions must be recorded in audit logs.
+
+## D. Company / Fleet Manager
+
+Support an additional role for larger construction companies.
+
+This user should be able to:
+
+- Manage company-owned fleets.
+- Add employees and assign roles.
+- Manage multiple projects.
+- Assign vehicles to projects.
+- Track rental expenses.
+- Manage rental agreements.
+- Monitor invoices and payments.
+- Generate company reports.
+
+---
+
+# 3. AUTHENTICATION AND ONBOARDING
+
+Build complete authentication.
+
+Required functionality:
+
+- Sign up.
+- Login.
+- Logout.
+- Forgot password.
+- Password reset.
+- Email verification where supported.
+- Phone verification integration point.
+- Role selection during registration.
+- Protected routes.
+- Session management.
+- Role-based dashboard redirection.
+
+Registration should collect:
+
+Name, email, phone, password, account type, business name where applicable, address and required consent.
+
+Add profile completion indicators.
+
+Verification statuses:
+
+- Not submitted.
+- Pending verification.
+- Approved.
+- Rejected.
+- Additional information required.
+
+Do not allow unverified users to access restricted business functionality.
+
+Provide a clearly defined verification workflow.
+
+Never collect unnecessary sensitive information.
+
+---
+
+# 4. DUMPER MANAGEMENT MODULE
+
+Create a complete vehicle management system.
+
+Each vehicle should include:
+
+- Unique vehicle ID.
+- Registration number.
+- Vehicle brand.
+- Model.
+- Manufacturing year.
+- Dumper type.
+- Load capacity.
+- Fuel type.
+- Current location.
+- Rental rate.
+- Rental pricing type.
+- Availability status.
+- Vehicle photographs.
+- RC document.
+- Insurance validity.
+- Fitness certificate validity.
+- Permit information.
+- Maintenance history.
+- Owner ID.
+- Listing verification status.
+
+Vehicle statuses:
+
+- Available.
+- Booked.
+- Currently rented.
+- Under maintenance.
+- Temporarily unavailable.
+- Suspended.
+
+Implement document-expiry alerts.
+
+Prevent double booking when date ranges overlap.
+
+The same vehicle cannot be assigned to two conflicting confirmed bookings.
+
+---
+
+# 5. RENTAL MARKETPLACE
+
+Build a professional marketplace.
+
+The marketplace should include:
+
+- Vehicle search.
+- Location filters.
+- Price filters.
+- Capacity filters.
+- Availability filters.
+- Vehicle categories.
+- Sorting by price and availability.
+- Vehicle detail pages.
+- Owner information.
+- Booking request form.
+- Rental cost calculation.
+- Booking status tracking.
+
+Allow multiple vehicle booking requests.
+
+Support rental pricing models:
+
+1. Daily.
+2. Monthly.
+3. Hourly.
+4. Per trip.
+5. Per kilometre where applicable.
+
+Create a rental price calculator.
+
+Example:
+
+Daily rental: ₹3,000
+
+Rental duration: 20 days
+
+Additional agreed charges: ₹5,000
+
+Total estimated rental: ₹65,000.
+
+Display the complete price breakdown before confirmation.
+
+Clearly distinguish estimated amounts from final invoiced amounts.
+
+Booking statuses:
+
+- Draft.
+- Requested.
+- Under negotiation.
+- Accepted.
+- Rejected.
+- Agreement pending.
+- Confirmed.
+- Active.
+- Completed.
+- Cancelled.
+- Disputed.
+
+---
+
+# 6. PROJECT-BASED RENTAL MANAGEMENT
+
+Allow contractors to organize vehicles around construction projects.
+
+Each project should include:
+
+- Project name.
+- Project ID.
+- Site location.
+- Start date.
+- Expected completion date.
+- Project manager.
+- Project status.
+- Assigned vehicles.
+- Participating dumper owners.
+- Project rental budget.
+- Project expenses.
+- Related invoices.
+- Payment history.
+
+Allow contractors to assign multiple dumpers from different owners to one project.
+
+Create a project dashboard showing:
+
+- Total vehicles assigned.
+- Active rentals.
+- Completed rentals.
+- Total project rental expenses.
+- Pending payments.
+- Overdue payments.
+- Upcoming rental deadlines.
+
+---
+
+# 7. DIGITAL RENTAL AGREEMENT SYSTEM
+
+Generate a downloadable PDF agreement for every confirmed rental.
+
+The agreement should include:
+
+- Unique agreement number.
+- Owner details.
+- Contractor details.
+- Vehicle registration number.
+- Rental duration.
+- Rental amount.
+- Pricing model.
+- Payment due dates.
+- Grace period.
+- Driver responsibilities.
+- Fuel responsibilities.
+- Routine maintenance responsibilities.
+- Major repair responsibilities.
+- Accident and damage conditions.
+- Cancellation terms.
+- Late payment conditions.
+- Dispute resolution terms.
+- Digital acceptance records.
+
+Both parties must accept the agreement before the booking becomes confirmed.
+
+Provide PDF download and agreement history.
+
+Support agreement amendments with version history and renewed acceptance.
+
+Do not present an automatically generated agreement as legally reviewed. Allow configurable legal templates and recommend jurisdiction-specific legal review before commercial deployment.
+
+---
+
+# 8. MOST IMPORTANT MODULE: PAYMENT MANAGEMENT
+
+Build a robust payment management system.
+
+This is the core differentiating functionality of FleetBridge.
+
+Support two payment methods.
+
+## Method A: Direct UPI payment
+
+Dumper owners should be able to register:
+
+- UPI ID.
+- UPI QR code.
+- Account holder display name.
+
+Contractors should be able to:
+
+- View the owner's payment details.
+- Scan the QR code.
+- Open a compatible UPI application when supported.
+- Make direct payments.
+- Enter the UTR/reference number.
+- Upload a payment receipt as evidence.
+
+The contractor pays directly to the dumper owner.
+
+FleetBridge must not claim that money has been received simply because the contractor submitted a screenshot or transaction reference.
+
+Payment verification workflow:
+
+1. Contractor submits payment information.
+2. Payment status changes to Submitted.
+3. Owner checks the bank or UPI account.
+4. Owner confirms or rejects the payment claim.
+5. If confirmed, invoice becomes Paid.
+6. If rejected, payment becomes Disputed or Rejected.
+7. All actions are recorded.
+
+Provide a dispute and correction workflow.
+
+Never display a fake live QR code. Use an actual generated payment QR only when valid payment details are available. Clearly label demo payment details.
+
+## Method B: Payment gateway integration
+
+Create a modular payment provider architecture.
+
+Prepare integration points for providers such as Razorpay or another approved Indian payment provider.
+
+Required functionality:
+
+- Create payment orders on the backend.
+- Secure checkout.
+- Payment verification.
+- Webhook handling.
+- Signature validation.
+- Duplicate event protection.
+- Transaction reference storage.
+- Payment failure handling.
+- Refund/adjustment tracking.
+- Reconciliation.
+
+Do not expose secret keys in frontend code.
+
+Do not fabricate successful payment responses.
+
+Do not claim gateway integration is live until real credentials and provider configuration are supplied.
+
+For marketplace settlements, use an appropriately approved provider product and complete its required KYC and compliance process. Do not collect or hold customer funds in an ordinary platform bank account for redistribution without appropriate legal and regulatory authorization.
+
+## Payment statuses
+
+Implement:
+
+- Pending.
+- Due.
+- Submitted.
+- Processing.
+- Verified.
+- Paid.
+- Partially paid.
+- Failed.
+- Rejected.
+- Disputed.
+- Refunded.
+- Overdue.
+
+Maintain a complete transaction history.
+
+## Multiple invoices
+
+A contractor may rent multiple dumpers from different owners.
+
+Maintain a separate invoice for every rental agreement.
+
+Calculate:
+
+- Invoice amount.
+- Amount paid.
+- Outstanding balance.
+- Due date.
+- Grace-period end date.
+- Late fee, if explicitly agreed and legally permitted.
+- Payment status.
+
+Never allow one invoice's payment to incorrectly clear another invoice.
+
+Support partial payments with correct remaining balance calculations.
+
+---
+
+# 9. CONTRACTOR PAYMENT ACCOUNTABILITY SYSTEM
+
+This is the most important feature.
+
+Implement a centralized payment restriction mechanism.
+
+Example:
+
+Contractor X rents a dumper from Owner A.
+
+Monthly rental: ₹80,000.
+
+Payment deadline: 5 December.
+
+Grace period: 3 days.
+
+If payment remains unverified after the deadline and grace period, the contractor's account should become restricted.
+
+The restriction must apply across the entire FleetBridge platform.
+
+Contractor X must not be able to rent another dumper from Owner B, Owner C or any other owner while the qualifying overdue balance remains unresolved.
+
+## Required restriction logic
+
+1. Invoice becomes due.
+2. Send payment reminder.
+3. Grace period starts according to the agreed contract.
+4. Send additional reminders.
+5. Check whether payment has been verified.
+6. Check whether an approved extension exists.
+7. Check whether a payment dispute is active.
+8. If a qualifying overdue invoice remains unresolved after the configured deadline, activate the booking restriction.
+9. Block new booking requests through backend authorization.
+10. Notify the contractor and affected owner.
+11. Record the restriction reason.
+12. Restore booking access after all qualifying restrictions have been cleared.
+
+## Important rules
+
+- A contractor cannot bypass restrictions by choosing another dumper owner.
+- A contractor cannot bypass restrictions by creating another booking.
+- A contractor cannot bypass restrictions by manipulating frontend requests.
+- A contractor cannot bypass restrictions through an existing login session.
+- Partial payments must not automatically clear the restriction.
+- Multiple outstanding invoices must be tracked separately.
+- A restriction must not be removed just because a payment screenshot was uploaded.
+- A payment dispute must enter a controlled review process.
+- Approved payment extensions must update the relevant deadline.
+- Existing rental agreements must remain accessible.
+- Never automatically seize or remotely disable an operating vehicle.
+- Do not publicly label someone a fraudster based on an unverified claim.
+
+The system should distinguish between:
+
+- Payment overdue.
+- Payment under verification.
+- Payment disputed.
+- Extension approved.
+- Booking restricted.
+- Restriction lifted.
+
+The administrator must have an auditable override mechanism.
+
+Every override must require a reason and create an audit record.
+
+## Grace period configuration
+
+Allow the platform administrator and relevant agreement rules to configure:
+
+- Grace period: 1, 3, 5 or 7 days.
+- Reminder schedule.
+- Overdue threshold.
+- Approved extension conditions.
+
+The final restriction must respect the actual agreement between the parties.
+
+---
+
+# 10. CONTRACTOR PAYMENT RELIABILITY PROFILE
+
+Build a contractor payment history system.
+
+Display verified indicators such as:
+
+- Total completed rentals.
+- Total verified invoices.
+- On-time payments.
+- Delayed payments.
+- Current outstanding balances.
+- Active restrictions.
+- Resolved disputes.
+
+Create a reliability indicator based on transparent, explainable and verified data.
+
+Do not fabricate ratings.
+
+Do not use unverified accusations or unconfirmed payment claims in scoring.
+
+Allow contractors to dispute incorrect payment history.
+
+Restrict financial information to authorized users with a legitimate business purpose.
+
+---
+
+# 11. NOTIFICATION AND REMINDER SYSTEM
+
+Create a centralized notification module.
+
+Support:
+
+- In-app notifications.
+- Email notification integration.
+- SMS/WhatsApp integration points.
+
+Notification events:
+
+- Registration completed.
+- Verification submitted.
+- Verification approved or rejected.
+- New booking request.
+- Booking accepted or rejected.
+- Agreement ready.
+- Agreement accepted.
+- Rental starting.
+- Rental ending.
+- Invoice created.
+- Payment approaching.
+- Payment due.
+- Grace period started.
+- Final overdue reminder.
+- Booking restriction activated.
+- Payment submitted.
+- Payment verified.
+- Payment rejected.
+- Dispute opened.
+- Dispute resolved.
+- Restriction lifted.
+- Vehicle maintenance due.
+- Insurance or document expiring.
+
+Include notification history and read/unread status.
+
+Notifications must not be sent repeatedly for the same event due to retries.
+
+---
+
+# 12. VEHICLE GPS AND FLEET MONITORING
+
+Prepare an extensible architecture for GPS tracking.
+
+Features:
+
+- Live vehicle location.
+- Vehicle movement history.
+- Distance travelled.
+- Working hours.
+- Geofence alerts.
+- Project site arrival.
+- Project site departure.
+- Unauthorized movement alerts.
+
+Integrate GPS only through actual authorized devices or services.
+
+Until credentials and hardware are configured, show clearly labeled demo/simulated data.
+
+Never display fabricated live GPS tracking as real information.
+
+---
+
+# 13. MAINTENANCE AND DAMAGE MANAGEMENT
+
+Build a vehicle maintenance module.
+
+Features:
+
+- Maintenance schedules.
+- Service history.
+- Repair records.
+- Maintenance expenses.
+- Breakdown reports.
+- Maintenance reminders.
+- Vehicle downtime.
+- Damage reporting.
+
+For every rental:
+
+Before handover:
+- Owner uploads vehicle photographs.
+- Contractor reviews the condition.
+- Both parties acknowledge the handover.
+
+After return:
+- Upload return photographs.
+- Record vehicle condition.
+- Report damage if present.
+- Allow both parties to submit evidence.
+- Create a dispute if necessary.
+
+Maintain a complete history for every vehicle.
+
+---
+
+# 14. ADMIN DASHBOARD AND ANALYTICS
+
+Create a powerful administrative dashboard.
+
+Display:
+
+- Total registered users.
+- Total owners.
+- Total contractors.
+- Total listed dumpers.
+- Available vehicles.
+- Active rentals.
+- Completed rentals.
+- Pending bookings.
+- Total invoices.
+- Verified payments.
+- Pending payments.
+- Overdue payments.
+- Restricted contractors.
+- Open disputes.
+- Pending verifications.
+
+Add interactive charts for:
+
+- Monthly rental volume.
+- Payment trends.
+- Overdue payment trends.
+- Booking trends.
+- Vehicle utilization.
+- Revenue trends.
+
+Provide filters by date, user, vehicle and status.
+
+Create exportable reports in CSV and PDF where supported.
+
+All analytics must be based on actual stored data.
+
+---
+
+# 15. SAAS AND MULTI-TENANT ARCHITECTURE
+
+Architect FleetBridge so it can eventually serve multiple construction companies independently.
+
+Support:
+
+- Multiple companies.
+- Multiple administrators per company.
+- Company employees.
+- Company-specific vehicle inventory.
+- Company-specific contractor records.
+- Company-specific agreements.
+- Company-specific reports.
+- Company-level permissions.
+- Subscription plan integration points.
+
+Enforce strict tenant isolation.
+
+A user from Company A must never access Company B's private records without explicit authorization.
+
+The public marketplace and private company management areas should have clearly defined access policies.
+
+Prepare the architecture for future subscription plans without making payment for subscriptions necessary to test the core MVP.
+
+---
+
+# 16. CUSTOMER SUPPORT AND DISPUTE MANAGEMENT
+
+Create a support module.
+
+Allow users to:
+
+- Create support tickets.
+- Select ticket categories.
+- Describe issues.
+- Attach supporting files.
+- Track ticket status.
+- Receive responses.
+
+Ticket categories:
+
+- Payment issue.
+- Booking issue.
+- Vehicle damage.
+- Agreement issue.
+- Account verification.
+- Technical issue.
+- Other.
+
+Admin should be able to assign, review, resolve and close tickets.
+
+Maintain complete dispute history.
+
+---
+
+# 17. UI/UX DESIGN REQUIREMENTS
+
+The interface must look like a professional commercial SaaS product.
+
+Design inspiration:
+
+- Stripe Dashboard.
+- Linear.
+- Modern fleet management software.
+- Enterprise SaaS dashboards.
+- Modern financial management applications.
+
+Do not copy these products. Use their design quality as inspiration.
+
+## Visual identity
+
+Brand: FleetBridge.
+
+Suggested color palette:
+
+- Deep navy: #10243A.
+- Primary blue: #2563EB.
+- Teal: #0F766E.
+- Background: #F5F7FA.
+- White: #FFFFFF.
+- Text: #172033.
+- Warning: #D97706.
+- Danger: #DC2626.
+- Success: #16A34A.
+
+Typography:
+
+Use Inter or a comparable modern sans-serif font.
+
+Design principles:
+
+- Clean and professional.
+- Strong visual hierarchy.
+- Consistent spacing.
+- Subtle shadows.
+- Rounded cards.
+- High readability.
+- Professional tables.
+- Clear status indicators.
+- Modern charts.
+- Consistent icons.
+- Responsive layouts.
+- No excessive gradients.
+- No unnecessary animations.
+- No cluttered dashboards.
+
+Use Lucide icons where supported.
+
+Avoid oversized headings and decorative sections that reduce usability.
+
+## Responsive design
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Every major feature must remain usable on smaller screens.
+
+## Main public pages
+
+Create:
+
+1. Landing page.
+2. About FleetBridge.
+3. How it works.
+4. Dumper marketplace.
+5. Vehicle details.
+6. Pricing or plans placeholder.
+7. Contact.
+8. Login.
+9. Registration.
+10. Privacy policy.
+11. Terms and conditions.
+
+## Landing page
+
+Hero headline:
+
+"Powering Construction Through Smarter Equipment Rentals."
+
+Supporting text:
+
+"Discover, rent and manage construction dumpers with transparent agreements, verified payments and intelligent fleet management."
+
+Primary CTA:
+Find a Dumper.
+
+Secondary CTA:
+List Your Dumper.
+
+Show:
+
+- Main product benefits.
+- How FleetBridge works.
+- Owner benefits.
+- Contractor benefits.
+- Payment protection explanation.
+- Platform features.
+- Trust and verification features.
+- FAQ.
+- Footer.
+
+---
+
+# 18. ROLE-SPECIFIC DASHBOARDS
+
+Build separate dashboards.
+
+## Owner dashboard
+
+Sidebar:
+
+- Overview.
+- My Dumpers.
+- Bookings.
+- Rental Agreements.
+- Invoices.
+- Payments.
+- Contractor Records.
+- Maintenance.
+- Disputes.
+- Notifications.
+- Reports.
+- Business Profile.
+- Settings.
+
+Dashboard cards:
+
+- Total Dumpers.
+- Available Dumpers.
+- Active Rentals.
+- Monthly Earnings.
+- Pending Payments.
+- Overdue Payments.
+
+## Contractor dashboard
+
+Sidebar:
+
+- Overview.
+- Find Dumpers.
+- My Bookings.
+- My Projects.
+- Rental Agreements.
+- Invoices.
+- Payments.
+- Payment History.
+- Disputes.
+- Notifications.
+- Business Profile.
+- Settings.
+
+Dashboard cards:
+
+- Active Rentals.
+- Total Bookings.
+- Pending Payments.
+- Overdue Payments.
+- Upcoming Due Dates.
+- Completed Rentals.
+
+If restricted, show a clear account restriction banner explaining the reason, relevant invoice and steps to resolve it.
+
+## Admin dashboard
+
+Sidebar:
+
+- Overview.
+- Users.
+- Owners.
+- Contractors.
+- Companies.
+- Vehicle Listings.
+- Bookings.
+- Agreements.
+- Invoices.
+- Payments.
+- Restrictions.
+- Disputes.
+- Verification.
+- Support Tickets.
+- Analytics.
+- Audit Logs.
+- Platform Settings.
+
+---
+
+# 19. DATABASE ARCHITECTURE
+
+Design a normalized, scalable database.
+
+Include entities or collections for:
+
+- Users.
+- Companies.
+- CompanyMemberships.
+- OwnerProfiles.
+- ContractorProfiles.
+- Vehicles.
+- VehicleDocuments.
+- VehicleAvailability.
+- Projects.
+- ProjectAssignments.
+- Bookings.
+- BookingItems.
+- RentalAgreements.
+- AgreementVersions.
+- Invoices.
+- InvoiceItems.
+- Payments.
+- PaymentAttempts.
+- PaymentDisputes.
+- PaymentExtensions.
+- AccountRestrictions.
+- ContractorPaymentHistory.
+- Notifications.
+- MaintenanceRecords.
+- DamageReports.
+- SupportTickets.
+- AuditLogs.
+- SubscriptionPlans.
+- Subscriptions.
+
+Use unique IDs, timestamps, appropriate indexes and relationships.
+
+Store money in integer minor units such as paise, not floating-point values.
+
+Store timestamps consistently and display dates in the appropriate local timezone.
+
+Use server-side validation for all important financial and booking operations.
+
+Maintain an immutable or append-only history of financial events wherever appropriate.
+
+Do not delete financial records simply to hide previous transactions.
+
+---
+
+# 20. TECHNICAL ARCHITECTURE
+
+Choose a modern, maintainable full-stack architecture compatible with Google AI Studio's available environment.
+
+Preferred frontend:
+
+- React.
+- TypeScript.
+- Modern component architecture.
+- Tailwind CSS or equivalent.
+- Responsive UI.
+- React Router or equivalent.
+- Form validation.
+- Reusable UI components.
+
+Backend:
+
+- Node.js.
+- TypeScript.
+- Express or an equivalent supported backend framework.
+- REST APIs.
+- Secure middleware.
+- Server-side authorization.
+- Centralized error handling.
+
+Database:
+
+Use a persistent production-capable database.
+
+If Firebase is available in the AI Studio environment, you may use:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Cloud Functions or supported backend services.
+
+Otherwise, select an appropriate relational database such as PostgreSQL.
+
+Do not create a frontend-only application.
+
+Do not store important business data only in localStorage.
+
+Use localStorage only for harmless preferences or temporary UI state.
+
+Build modular services for:
+
+- Authentication.
+- User management.
+- Vehicle management.
+- Bookings.
+- Agreements.
+- Invoices.
+- Payments.
+- Restrictions.
+- Notifications.
+- Disputes.
+- Analytics.
+- Administration.
+
+Separate frontend, backend and database responsibilities.
+
+---
+
+# 21. SECURITY REQUIREMENTS
+
+Security is mandatory.
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Tenant-level authorization.
+- Server-side validation.
+- Input sanitization.
+- Secure file uploads.
+- File type and size restrictions.
+- Protected API endpoints.
+- Rate limiting where supported.
+- Secure password handling.
+- Environment variable management.
+- Payment webhook signature verification.
+- Audit logging.
+- Protection against unauthorized data access.
+- Appropriate security headers.
+- Secure session handling.
+
+Never expose:
+
+- API secrets.
+- Database credentials.
+- Payment gateway secret keys.
+- Private identity documents.
+- Other companies' private data.
+
+Do not trust frontend role checks alone.
+
+All booking restrictions, payment verification and access control must be enforced by the backend.
+
+---
+
+# 22. IMPORTANT EDGE CASES AND TEST SCENARIOS
+
+Build the application so that the following scenarios are handled correctly.
+
+## Authentication and security
+
+1. Duplicate email registration.
+2. Invalid login.
+3. Expired session.
+4. Unauthorized dashboard access.
+5. Contractor accessing owner-only endpoints.
+6. Owner accessing admin endpoints.
+7. Suspended user attempting login.
+8. User trying to modify another user's record.
+9. User attempting to access another tenant's records.
+
+## Vehicle and booking
+
+10. Vehicle already booked.
+11. Two contractors requesting the same vehicle simultaneously.
+12. Overlapping booking dates.
+13. Vehicle under maintenance.
+14. Vehicle documents expired.
+15. Owner attempts to remove a vehicle with an active booking.
+16. Booking rejected by owner.
+17. Booking cancellation.
+18. Booking date modification.
+19. Contractor requests multiple vehicles.
+20. Vehicle becomes unavailable after booking request.
+
+## Payment
+
+21. Payment before due date.
+22. Payment on due date.
+23. Payment after due date.
+24. Payment after grace period.
+25. Partial payment.
+26. Duplicate UTR submission.
+27. Fake payment screenshot.
+28. Incorrect UTR.
+29. Payment initiated but failed.
+30. Successful payment with delayed webhook.
+31. Payment webhook received twice.
+32. Owner rejects submitted payment.
+33. Contractor disputes payment.
+34. Owner changes UPI details.
+35. Two separate invoices paid independently.
+36. Contractor makes an excess payment.
+37. Payment refund or adjustment.
+38. Payment extension approved.
+39. Payment extension rejected.
+40. Payment recorded by an unauthorized user.
+
+## Payment restrictions
+
+41. Contractor overdue with Owner A attempts booking with Owner B.
+42. Contractor overdue with Owner A attempts booking with Owner C.
+43. Contractor attempts to bypass restriction through direct API calls.
+44. Contractor attempts to bypass restriction through an existing session.
+45. Contractor attempts to create a second account.
+46. Contractor pays only part of outstanding dues.
+47. Contractor clears all verified outstanding dues.
+48. Contractor has an active payment dispute.
+49. Admin manually changes restriction status.
+50. Approved payment extension changes the overdue deadline.
+51. Contractor has multiple overdue invoices.
+52. One invoice is paid while another remains overdue.
+53. Restriction lifted incorrectly due to duplicate payment events.
+
+## Agreements and maintenance
+
+54. Agreement accepted by only one party.
+55. Agreement amended after acceptance.
+56. Agreement expires.
+57. Vehicle damage reported.
+58. Owner and contractor disagree on vehicle condition.
+59. Maintenance becomes due during an active rental.
+60. Vehicle breaks down during a project.
+
+## Notifications and system reliability
+
+61. Email service unavailable.
+62. Notification sent more than once.
+63. Database temporarily unavailable.
+64. File upload fails.
+65. User refreshes during payment submission.
+66. Two admin users update the same record.
+67. Background reminder job executes twice.
+
+For each important scenario, implement validation, error handling, transaction safety and appropriate user feedback.
+
+Do not allow frontend manipulation to bypass backend business rules.
+
+---
+
+# 23. DEMO DATA AND TEST ACCOUNTS
+
+Provide realistic sample data for development and demonstration.
+
+Create:
+
+- 1 admin account.
+- 3 dumper owner accounts.
+- 3 contractor accounts.
+- 1 construction company.
+- At least 10 sample dumper listings.
+- Multiple projects.
+- Active and completed bookings.
+- Sample agreements.
+- Paid invoices.
+- Pending invoices.
+- Overdue invoices.
+- Restricted contractor.
+- Payment dispute.
+- Maintenance record.
+
+Provide a development-only seed script.
+
+Provide clearly documented demo login credentials.
+
+Do not use real personal information.
+
+Do not use real payment credentials.
+
+Clearly label sample transactions and demo data.
+
+Never mix demo transactions with production financial records.
+
+---
+
+# 24. TESTING REQUIREMENTS
+
+Create a proper testing structure.
+
+Include:
+
+- Unit tests.
+- API integration tests.
+- Authentication tests.
+- Role permission tests.
+- Booking tests.
+- Payment tests.
+- Restriction tests.
+- Tenant isolation tests.
+- UI tests where supported.
+
+The most important test is:
+
+A contractor has an overdue verified invoice with Owner A.
+
+The contractor attempts to book a vehicle from Owner B.
+
+Expected result:
+
+The backend rejects the booking and returns a clear payment restriction response.
+
+After the contractor clears all qualifying outstanding dues and payment is verified:
+
+Expected result:
+
+The booking restriction is removed according to the platform's configured rules.
+
+Also test simultaneous booking requests and duplicate payment webhooks.
+
+---
+
+# 25. IMPLEMENTATION RULES
+
+Follow these instructions strictly.
+
+1. Actually build the application, not just a written development plan.
+2. First inspect the available development environment and choose a compatible stack.
+3. Create a clean and maintainable folder structure.
+4. Build reusable components.
+5. Build all major user interfaces.
+6. Connect frontend functionality to real backend APIs.
+7. Connect the application to persistent storage.
+8. Implement role-based access.
+9. Implement business logic on the backend.
+10. Implement payment restriction logic on the backend.
+11. Implement realistic demo data.
+12. Provide loading states, error states, empty states and success messages.
+13. Validate all forms.
+14. Make all major navigation links functional.
+15. Ensure every dashboard action has a meaningful implementation.
+16. Do not use buttons that do nothing.
+17. Do not create fake successful payment transactions.
+18. Do not show fabricated live GPS information.
+19. Do not use placeholder text for core business functionality.
+20. Do not leave major pages unfinished.
+21. Do not sacrifice security for visual appearance.
+22. Keep integrations modular so real services can be connected later.
+23. Document every feature that requires external credentials or hardware.
+24. Make the application responsive and accessible.
+25. Ensure the application can be deployed using documented instructions.
+
+If a feature requires external API keys, credentials, payment-provider approval, SMS access or GPS hardware, implement the complete integration interface and clearly identify what remains to be configured.
+
+Never pretend that an external integration is operational when it is not.
+
+---
+
+# 26. DEVELOPMENT PRIORITIES
+
+Build in this order:
+
+Priority 1:
+- Application architecture.
+- Authentication.
+- Database.
+- Role-based dashboards.
+- User profiles.
+- Vehicle management.
+
+Priority 2:
+- Marketplace.
+- Booking management.
+- Availability checking.
+- Project management.
+- Rental agreements.
+
+Priority 3:
+- Invoices.
+- Direct UPI payment workflow.
+- Payment verification.
+- Payment restrictions.
+- Contractor payment history.
+- Dispute management.
+
+Priority 4:
+- Admin dashboard.
+- Notifications.
+- Reports.
+- Maintenance management.
+- Audit logs.
+
+Priority 5:
+- Payment gateway integration.
+- GPS integration.
+- Multi-tenant SaaS features.
+- Subscription architecture.
+- Advanced analytics.
+
+Complete and test each priority before moving to the next.
+
+---
+
+# 27. FINAL ACCEPTANCE CRITERIA
+
+The product is not considered complete just because the landing page looks attractive.
+
+FleetBridge must satisfy these conditions:
+
+- An owner can register and add a dumper.
+- A contractor can register and search for dumpers.
+- A contractor can request a rental.
+- An owner can accept or reject the request.
+- Both parties can accept a rental agreement.
+- The system can generate an invoice.
+- A contractor can submit UPI payment details.
+- An owner can verify payment.
+- The system can calculate outstanding balances.
+- The system can identify overdue invoices.
+- The system can enforce cross-owner booking restrictions.
+- The contractor cannot bypass restrictions through API calls.
+- Disputes can be submitted and reviewed.
+- An admin can manage users and restrictions.
+- Users can view their transaction histories.
+- The system preserves financial records.
+- Different companies cannot access one another's private records.
+- The interface works on desktop and mobile.
+- Demo data works correctly.
+- Important business workflows have automated tests.
+
+---
+
+# 28. FINAL PRODUCT QUALITY EXPECTATION
+
+The finished FleetBridge application should feel like a genuine commercial software product.
+
+It should be:
+
+- Professional.
+- Reliable.
+- Secure.
+- Scalable.
+- Responsive.
+- Easy to use.
+- Modular.
+- Maintainable.
+- Commercially deployable.
+
+Build for real-world construction businesses, not just a presentation.
+
+Prioritize business logic and correctness over superficial visual effects.
+
+The most important differentiator is the centralized payment accountability system that protects dumper owners from repeated contractor payment defaults.
+
+The final result must combine:
+
+CONSTRUCTION EQUIPMENT MARKETPLACE + DUMPER RENTAL MANAGEMENT + DIGITAL CONTRACTS + PAYMENT PROTECTION + FLEET MANAGEMENT + PROJECT MANAGEMENT + MULTI-TENANT SAAS.
+
+Start implementing FleetBridge now.
+
+Do not stop at generating the initial home page. Build the application progressively, connect its major workflows, test them and continue until the core product is functional.
+
+If the development environment has output or context limits, preserve the current implementation, summarize completed work and continue with the remaining modules without unnecessarily rebuilding working features.
+
+Your objective is to deliver a real, working FleetBridge product that can be demonstrated to, piloted with and eventually sold to construction companies and dumper rental businesses.

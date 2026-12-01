@@ -1,0 +1,6 @@
+{
+  "name": "FleetBridge",
+  "description": "Connecting Construction. Protecting Every Transaction. Commercial dumper rental marketplace, fleet operations, digital rental agreements, and cross-owner contractor payment accountability.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
